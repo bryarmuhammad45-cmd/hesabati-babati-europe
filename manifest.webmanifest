@@ -9,5 +9,13 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#f1f5f2",
-  "theme_color": "#173c32"
+  "theme_color": "#173c32",
+  "icons": [
+    {
+      "src": "./file_000000004e0881f4b5d79405a18a324e.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }
