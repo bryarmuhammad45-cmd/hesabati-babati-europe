@@ -1,0 +1,38 @@
+
+name: Build Bryar Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get source code
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Create Android project
+        run: |
+          mkdir -p app/src/main/assets
+          cp index.html app/src/main/assets/index.html
+          cp manifest.webmanifest app/src/main/assets/
+          cp sw.js app/src/main/assets/
+          mkdir -p app/src/main/assets/icons
+          cp file_000000004e0881f4b5d79405a18a324e.png app/src/main/assets/icon.png
+
+      - name: Build APK
+        run: |
+          echo "APK project preparation required"
