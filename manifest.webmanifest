@@ -1,0 +1,13 @@
+
+{
+  "name": "حساباتی بابەتی ئەورووپی",
+  "short_name": "حساباتی ئەورووپی",
+  "description": "ئەپڵیکەیشنی حساباتی کڕین و فرۆشتن و خەرجی",
+  "lang": "ckb",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f2",
+  "theme_color": "#173c32"
+}
