@@ -20,7 +20,7 @@ main{padding:14px;max-width:700px;margin:auto}
 h3{margin:0 0 14px;color:#173c32}
 input,select,textarea{width:100%;padding:13px;margin:6px 0 12px;border:1px solid #d5dfd8;border-radius:9px;font-size:16px;background:white}
 label{font-size:14px;font-weight:bold}
-button.action{width:100%;padding:13px;border:0;border-radius:9px;background:#176b4b;color:white;font-size:16px;font-weight:bold;margin-top:5px}
+button.action{width:100%;padding:13px;border:0;border-radius:9px;background:#176b4b;color:white;font-size:15px;font-weight:bold;margin-top:5px}
 button.danger{background:#a83232}
 button.secondary{background:#e7eee9;color:#173c32}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -28,14 +28,17 @@ button.secondary{background:#e7eee9;color:#173c32}
 .stat small{display:block;color:#557064;margin-bottom:8px}
 .stat strong{font-size:18px;color:#173c32}
 .hidden{display:none}
-.item{padding:11px 0;border-bottom:1px solid #e8eee9;font-size:14px;line-height:1.9}
+.item{padding:12px 0;border-bottom:1px solid #e8eee9;font-size:14px;line-height:1.9}
 .item:last-child{border:0}
 .muted{color:#718078;font-size:13px}
 .total{font-size:20px;font-weight:bold;color:#176b4b}
+.actions{display:flex;gap:8px;margin-top:10px}
+.actions button{flex:1;margin:0;padding:10px 5px;font-size:13px}
 footer{text-align:center;color:#829087;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
+
 <header>
 <h2>حساباتی بابەتی ئەورووپی</h2>
 <p>سیستەمی کڕین، فرۆشتن و خەرجی</p>
@@ -51,6 +54,7 @@ footer{text-align:center;color:#829087;font-size:12px;padding:20px}
 </nav>
 
 <main>
+
 <section id="home">
 <div class="card">
 <h3>پوختەی حسابات</h3>
@@ -63,7 +67,7 @@ footer{text-align:center;color:#829087;font-size:12px;padding:20px}
 </div>
 <div class="card">
 <h3>دوایین مامەڵەکان</h3>
-<div id="recent" class="muted">هیچ مامەڵەیەک نییە.</div>
+<div id="recent" class="muted"></div>
 </div>
 </section>
 
@@ -71,7 +75,7 @@ footer{text-align:center;color:#829087;font-size:12px;padding:20px}
 <div class="card">
 <h3>تۆمارکردنی کڕینی کاڵا</h3>
 <label>ناوی کاڵا</label>
-<input id="buyName" placeholder="ناوی کاڵا بنووسە">
+<input id="buyName" placeholder="ناوی کاڵا">
 <label>ژمارە</label>
 <input id="buyQty" type="number" min="1" placeholder="ژمارە">
 <label>نرخی یەک دانە (د.ع)</label>
@@ -87,7 +91,7 @@ footer{text-align:center;color:#829087;font-size:12px;padding:20px}
 <div class="card">
 <h3>تۆمارکردنی فرۆشتنی کاڵا</h3>
 <label>ناوی کاڵا</label>
-<input id="saleName" placeholder="ناوی کاڵا بنووسە">
+<input id="saleName" placeholder="ناوی کاڵا">
 <label>ژمارەی فرۆشراو</label>
 <input id="saleQty" type="number" min="1" placeholder="ژمارە">
 <label>نرخی فرۆشتنی یەک دانە (د.ع)</label>
@@ -103,7 +107,7 @@ footer{text-align:center;color:#829087;font-size:12px;padding:20px}
 <div class="card">
 <h3>تۆمارکردنی خەرجی</h3>
 <label>ناوی خەرجی</label>
-<input id="expenseName" placeholder="ناوی خەرجی بنووسە">
+<input id="expenseName" placeholder="ناوی خەرجی">
 <label>بڕی خەرجی (د.ع)</label>
 <input id="expensePrice" type="number" min="0" placeholder="بڕ">
 <label>بەروار</label>
@@ -129,7 +133,7 @@ footer{text-align:center;color:#829087;font-size:12px;padding:20px}
 <section id="backup" class="hidden">
 <div class="card">
 <h3>پاراستنی زانیارییەکان</h3>
-<p class="muted">بۆ ئەوەی زانیارییەکانت لەدەست نەچن، بەردەوام پاشەکەوتیان بکە.</p>
+<p class="muted">بەردەوام پاشەکەوتی زانیارییەکانت بکە.</p>
 <button class="action" onclick="backup()">داگرتنی پاشەکەوت</button>
 </div>
 <div class="card">
@@ -142,33 +146,53 @@ footer{text-align:center;color:#829087;font-size:12px;padding:20px}
 <button class="action danger" onclick="clearAll()">سڕینەوەی هەموو حسابات</button>
 </div>
 </section>
+
 </main>
+
 <footer>حساباتی بابەتی ئەورووپی</footer>
 
 <script>
 const KEY='europeanAccountingBryarV1';
-let data={buys:[],sales:[],expenses:[]};
+
+let data={
+ buys:[],
+ sales:[],
+ expenses:[]
+};
 
 try{
  const saved=localStorage.getItem(KEY);
  if(saved){
   const parsed=JSON.parse(saved);
-  data={buys:parsed.buys||[],sales:parsed.sales||[],expenses:parsed.expenses||[]};
+  data={
+   buys:Array.isArray(parsed.buys)?parsed.buys:[],
+   sales:Array.isArray(parsed.sales)?parsed.sales:[],
+   expenses:Array.isArray(parsed.expenses)?parsed.expenses:[]
+  };
  }
 }catch(e){}
 
-const today=()=>new Date().toISOString().slice(0,10);
+function today(){
+ let d=new Date();
+ let offset=d.getTimezoneOffset();
+ return new Date(d.getTime()-offset*60000).toISOString().slice(0,10);
+}
+
 ['buyDate','saleDate','expenseDate','reportDate'].forEach(id=>{
  document.getElementById(id).value=today();
 });
 
 function save(){
- localStorage.setItem(KEY,JSON.stringify(data));
- render();
+ try{
+  localStorage.setItem(KEY,JSON.stringify(data));
+  render();
+ }catch(e){
+  alert('کێشەیەک لە پاشەکەوتکردندا هەیە.');
+ }
 }
 
 function money(n){
- return Number(n||0).toLocaleString('en-US')+' د.ع';
+ return Math.round(Number(n)||0).toLocaleString('en-US')+' د.ع';
 }
 
 function sum(arr){
@@ -178,13 +202,16 @@ function sum(arr){
 function showPage(id,btn){
  document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
  document.getElementById(id).classList.remove('hidden');
+
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  btn.classList.add('active');
+
  render();
 }
 
 function addRecord(type){
- let name,qty,price,date,total;
+ let name,qty,price,date;
+
  if(type==='expenses'){
   name=document.getElementById('expenseName').value.trim();
   qty=1;
@@ -197,119 +224,339 @@ function addRecord(type){
   price=Number(document.getElementById(prefix+'Price').value);
   date=document.getElementById(prefix+'Date').value;
  }
- if(!name||!date||price<0||!Number.isFinite(price)){
+
+ if(!name||!date||!Number.isFinite(price)||price<0){
   alert('تکایە زانیارییەکان بە دروستی پڕ بکەرەوە.');
   return;
  }
+
  if(type!=='expenses'&&(!Number.isInteger(qty)||qty<1)){
   alert('ژمارە دەبێت لانی کەم 1 بێت.');
   return;
  }
- total=qty*price;
- data[type].unshift({id:Date.now(),name,qty,price,total,date});
+
+ let total=qty*price;
+
+ data[type].unshift({
+  id:Date.now().toString()+Math.random().toString(16).slice(2),
+  name,
+  qty,
+  price,
+  total,
+  date
+ });
+
  save();
+
  ['buyName','buyQty','buyPrice','saleName','saleQty','salePrice','expenseName','expensePrice'].forEach(id=>{
   document.getElementById(id).value='';
  });
+
  alert('بە سەرکەوتوویی تۆمار کرا.');
 }
 
-function removeRecord(type,id){
- if(confirm('دڵنیایت لە سڕینەوەی ئەم مامەڵەیە؟')){
-  data[type]=data[type].filter(x=>x.id!==id);
-  save();
+// دەستکاریکردنی مامەڵە
+function editRecord(type,id){
+
+ if(!['buys','sales','expenses'].includes(type))return;
+
+ let x=data[type].find(r=>String(r.id)===String(id));
+
+ if(!x)return;
+
+ let name=prompt('ناوی کاڵا یان خەرجی:',x.name);
+ if(name===null)return;
+
+ name=name.trim();
+
+ if(!name){
+  alert('ناو بنووسە.');
+  return;
  }
+
+ let qty=x.qty;
+
+ if(type!=='expenses'){
+  let q=prompt('ژمارە:',x.qty);
+  if(q===null)return;
+
+  qty=Number(q);
+
+  if(!Number.isInteger(qty)||qty<1){
+   alert('ژمارە هەڵەیە.');
+   return;
+  }
+ }
+
+ let p=prompt('نرخی یەک دانە یان بڕی خەرجی:',x.price);
+ if(p===null)return;
+
+ let price=Number(p);
+
+ if(p.trim()===''||!Number.isFinite(price)||price<0){
+  alert('نرخ هەڵەیە.');
+  return;
+ }
+
+ let date=prompt('بەروار (YYYY-MM-DD):',x.date);
+ if(date===null)return;
+
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){
+  alert('بەروار بە دروستی بنووسە.');
+  return;
+ }
+
+ x.name=name;
+ x.qty=qty;
+ x.price=price;
+ x.total=qty*price;
+ x.date=date;
+
+ save();
+
+ alert('دەستکارییەکە بە سەرکەوتوویی کرا.');
 }
 
+// سڕینەوەی مامەڵە
+function removeRecord(type,id){
+
+ if(!['buys','sales','expenses'].includes(type))return;
+
+ if(!confirm('دڵنیایت لە سڕینەوەی ئەم مامەڵەیە؟'))return;
+
+ let before=data[type].length;
+
+ data[type]=data[type].filter(
+  x=>String(x.id)!==String(id)
+ );
+
+ if(data[type].length===before){
+  alert('مامەڵەکە نەدۆزرایەوە.');
+  return;
+ }
+
+ save();
+
+ alert('مامەڵەکە بە سەرکەوتوویی سڕایەوە.');
+}
+
+// پیشاندانی لیست و دوگمەکان
 function list(type,id){
+
  let el=document.getElementById(id);
- if(!data[type].length){el.innerHTML='<p class="muted">هیچ تۆمارێک نییە.</p>';return;}
+
+ if(!data[type].length){
+  el.innerHTML='<p class="muted">هیچ تۆمارێک نییە.</p>';
+  return;
+ }
+
  el.innerHTML=data[type].map(x=>`
  <div class="item">
+
  <b>${escapeHTML(x.name)}</b><br>
+
  ${x.date} • ${type==='expenses'?'خەرجی':x.qty+' دانە'}<br>
+
+ نرخی یەک دانە: ${money(x.price)}<br>
+
  <b>${money(x.total)}</b>
- <button class="action danger" style="width:auto;padding:6px 12px;font-size:12px" onclick="removeRecord('${type}',${x.id})">سڕینەوە</button>
- </div>`).join('');
+
+ <div class="actions">
+
+ <button class="action"
+ onclick="editRecord('${type}','${String(x.id)}')">
+ ✏️ دەستکاری
+ </button>
+
+ <button class="action danger"
+ onclick="removeRecord('${type}','${String(x.id)}')">
+ 🗑 سڕینەوە
+ </button>
+
+ </div>
+ </div>
+ `).join('');
 }
 
 function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ return String(s).replace(/[&<>"']/g,c=>({
+ '&':'&amp;',
+ '<':'&lt;',
+ '>':'&gt;',
+ '"':'&quot;',
+ "'":'&#39;'
+ }[c]));
 }
 
 function dailyReport(){
+
  let d=document.getElementById('reportDate').value;
+
  let sales=data.sales.filter(x=>x.date===d);
  let buys=data.buys.filter(x=>x.date===d);
  let expenses=data.expenses.filter(x=>x.date===d);
+
  let units=sales.reduce((s,x)=>s+Number(x.qty),0);
+
  let names=[...new Set(sales.map(x=>x.name))];
+
  document.getElementById('dailyResult').innerHTML=`
+
  <div class="grid">
- <div class="stat"><small>جۆری کاڵای فرۆشراو</small><strong>${names.length}</strong></div>
- <div class="stat"><small>کۆی دانەی فرۆشراو</small><strong>${units}</strong></div>
- <div class="stat"><small>کۆی فرۆشتن</small><strong>${money(sum(sales))}</strong></div>
- <div class="stat"><small>کۆی کڕین</small><strong>${money(sum(buys))}</strong></div>
+
+ <div class="stat">
+ <small>جۆری کاڵای فرۆشراو</small>
+ <strong>${names.length}</strong>
  </div>
+
+ <div class="stat">
+ <small>کۆی دانەی فرۆشراو</small>
+ <strong>${units}</strong>
+ </div>
+
+ <div class="stat">
+ <small>کۆی فرۆشتن</small>
+ <strong>${money(sum(sales))}</strong>
+ </div>
+
+ <div class="stat">
+ <small>کۆی کڕین</small>
+ <strong>${money(sum(buys))}</strong>
+ </div>
+
+ </div>
+
  <h3 style="margin-top:18px">وردەکاری فرۆشتن</h3>
- ${sales.length?sales.map(x=>`<div class="item">${escapeHTML(x.name)} — ${x.qty} دانە × ${money(x.price)} = <b>${money(x.total)}</b></div>`).join(''):'<p class="muted">ئەم ڕۆژە فرۆشتن تۆمار نەکراوە.</p>'}
- <p>خەرجی: <b>${money(sum(expenses))}</b></p>`;
+
+ ${sales.length?sales.map(x=>`
+ <div class="item">
+ ${escapeHTML(x.name)} — ${x.qty} دانە × ${money(x.price)}
+ = <b>${money(x.total)}</b>
+ </div>
+ `).join(''):'<p class="muted">ئەم ڕۆژە فرۆشتن تۆمار نەکراوە.</p>'}
+
+ <p>خەرجی: <b>${money(sum(expenses))}</b></p>
+ `;
 }
 
 function render(){
- let b=sum(data.buys),s=sum(data.sales),e=sum(data.expenses);
+
+ let b=sum(data.buys);
+ let s=sum(data.sales);
+ let e=sum(data.expenses);
+
  document.getElementById('homeBuy').textContent=money(b);
  document.getElementById('homeSale').textContent=money(s);
  document.getElementById('homeExpense').textContent=money(e);
  document.getElementById('homeDiff').textContent=money(s-b-e);
- list('buys','buyList');list('sales','saleList');list('expenses','expenseList');
+
+ list('buys','buyList');
+ list('sales','saleList');
+ list('expenses','expenseList');
+
  let all=[
  ...data.buys.map(x=>({...x,type:'کڕین'})),
  ...data.sales.map(x=>({...x,type:'فرۆشتن'})),
  ...data.expenses.map(x=>({...x,type:'خەرجی'}))
- ].sort((a,b)=>b.id-a.id).slice(0,8);
- document.getElementById('recent').innerHTML=all.length?all.map(x=>`<div class="item">${x.type}: ${escapeHTML(x.name)} — ${money(x.total)}<br><span class="muted">${x.date}</span></div>`).join(''):'هیچ مامەڵەیەک نییە.';
+ ].sort((a,b)=>Number(b.id)-Number(a.id)).slice(0,8);
+
+ document.getElementById('recent').innerHTML=all.length?
+ all.map(x=>`
+ <div class="item">
+ ${x.type}: ${escapeHTML(x.name)} — ${money(x.total)}
+ <br><span class="muted">${x.date}</span>
+ </div>
+ `).join(''):'هیچ مامەڵەیەک نییە.';
+
  document.getElementById('generalResult').innerHTML=`
+
  <p>کۆی کڕین: <b>${money(b)}</b></p>
+
  <p>کۆی فرۆشتن: <b>${money(s)}</b></p>
+
  <p>کۆی خەرجی: <b>${money(e)}</b></p>
+
  <p class="total">جیاوازی حسابات: ${money(s-b-e)}</p>
- <p class="muted">ئەم جیاوازییە تەنها فرۆشتن منهای کڕین و خەرجییە؛ قازانجی ڕاستەقینەی حسابداری نییە.</p>`;
+
+ <p class="muted">
+ ئەم جیاوازییە تەنها فرۆشتن منهای کڕین و خەرجییە؛
+ قازانجی ڕاستەقینەی حسابداری نییە.
+ </p>
+ `;
+
  dailyReport();
 }
 
 function backup(){
- let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+
+ let blob=new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:'application/json'}
+ );
+
  let url=URL.createObjectURL(blob);
+
  let a=document.createElement('a');
- a.href=url;a.download='hesabati-backup-'+today()+'.json';a.click();
- URL.revokeObjectURL(url);
+
+ a.href=url;
+ a.download='hesabati-backup-'+today()+'.json';
+ a.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function restore(){
+
  let file=document.getElementById('restoreFile').files[0];
- if(!file){alert('سەرەتا فایلی پاشەکەوت هەڵبژێرە.');return;}
+
+ if(!file){
+  alert('سەرەتا فایلی پاشەکەوت هەڵبژێرە.');
+  return;
+ }
+
  let reader=new FileReader();
+
  reader.onload=()=>{
   try{
+
    let d=JSON.parse(reader.result);
-   if(!Array.isArray(d.buys)||!Array.isArray(d.sales)||!Array.isArray(d.expenses))throw Error();
+
+   if(!Array.isArray(d.buys)||
+      !Array.isArray(d.sales)||
+      !Array.isArray(d.expenses))throw Error();
+
    if(confirm('زانیارییەکانی ئێستا دەگۆڕدرێن. دڵنیایت؟')){
-    data=d;save();alert('زانیارییەکان گەڕێنرانەوە.');
+
+    data=d;
+    save();
+
+    alert('زانیارییەکان گەڕێنرانەوە.');
    }
-  }catch(e){alert('فایلی پاشەکەوت دروست نییە.');}
+
+  }catch(e){
+   alert('فایلی پاشەکەوت دروست نییە.');
+  }
  };
+
  reader.readAsText(file);
 }
 
 function clearAll(){
- if(confirm('ئایا دڵنیایت؟ هەموو تۆمارەکان دەسڕدرێنەوە.')){
+
+ if(confirm('ئایا دڵنیایت؟ هەموو تۆمارەکان دەسڕدرێنەوە؟')){
+
   if(confirm('جارێکی تر دڵنیایت؟')){
-   data={buys:[],sales:[],expenses:[]};save();
+
+   data={buys:[],sales:[],expenses:[]};
+   save();
+
+   alert('هەموو تۆمارەکان سڕانەوە.');
   }
  }
 }
+
 render();
 </script>
+
 </body>
 </html>
