@@ -1,5 +1,6 @@
 
-const CACHE_NAME = 'hesabati-europe-v1';
+const CACHE_NAME = 'hesabati-europe-v2';
+
 const FILES = [
   './',
   './index.html',
@@ -18,7 +19,7 @@ self.addEventListener('activate', event => {
     caches.keys().then(keys =>
       Promise.all(
         keys.filter(key => key !== CACHE_NAME)
-            .map(key => caches.delete(key))
+          .map(key => caches.delete(key))
       )
     )
   );
@@ -27,11 +28,10 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
+
   event.respondWith(
     caches.match(event.request).then(cached => {
-      return cached || fetch(event.request).then(response => {
-        return response;
-      });
+      return cached || fetch(event.request);
     })
   );
 });
